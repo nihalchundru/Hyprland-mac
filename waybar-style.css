@@ -1,0 +1,134 @@
+/* ── Catppuccin Mocha palette ── */
+@define-color base   #1e1e2e;
+@define-color mantle #181825;
+@define-color crust  #11111b;
+@define-color text   #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color overlay0 #6c7086;
+@define-color mauve  #cba6f7;
+@define-color blue   #89b4fa;
+@define-color sapphire #74c7ec;
+@define-color teal   #94e2d5;
+@define-color green  #a6e3a1;
+@define-color yellow #f9e2af;
+@define-color peach  #fab387;
+@define-color red    #f38ba8;
+@define-color pink   #f5c2e7;
+@define-color lavender #b4befe;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: alpha(@base, 0.75);
+    border-radius: 14px;
+    border: 1px solid alpha(@surface1, 0.5);
+    box-shadow: 0 4px 20px alpha(@crust, 0.5);
+}
+
+tooltip {
+    background: @mantle;
+    border: 1px solid @surface1;
+    border-radius: 10px;
+    color: @text;
+}
+
+/* ── Modules ── */
+#workspaces button {
+    color: @overlay0;
+    padding: 2px 8px;
+    margin: 4px 2px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+#workspaces button.active {
+    color: @base;
+    background: linear-gradient(135deg, @mauve, @blue);
+    border-radius: 10px;
+    box-shadow: 0 0 12px alpha(@mauve, 0.4);
+}
+#workspaces button:hover {
+    color: @text;
+    background: alpha(@surface0, 0.6);
+    border-radius: 10px;
+}
+
+#window {
+    color: @subtext0;
+    padding: 0 12px;
+    margin: 4px 0;
+    font-style: italic;
+}
+
+#clock {
+    color: @lavender;
+    padding: 0 16px;
+    margin: 4px 2px;
+    background: alpha(@surface0, 0.4);
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+#cpu {
+    color: @teal;
+    padding: 0 10px;
+    margin: 4px 2px;
+    background: alpha(@surface0, 0.3);
+    border-radius: 10px;
+}
+
+#memory {
+    color: @peach;
+    padding: 0 10px;
+    margin: 4px 2px;
+    background: alpha(@surface0, 0.3);
+    border-radius: 10px;
+}
+
+#pulseaudio {
+    color: @mauve;
+    padding: 0 10px;
+    margin: 4px 2px;
+    background: alpha(@surface0, 0.3);
+    border-radius: 10px;
+}
+#pulseaudio.muted {
+    color: @overlay0;
+}
+
+#network {
+    color: @blue;
+    padding: 0 10px;
+    margin: 4px 2px;
+    background: alpha(@surface0, 0.3);
+    border-radius: 10px;
+}
+#network.disconnected {
+    color: @red;
+}
+
+#tray {
+    padding: 0 8px;
+    margin: 4px 2px;
+}
+
+#custom-power {
+    color: @red;
+    padding: 0 10px;
+    margin: 4px 6px 4px 2px;
+    background: alpha(@surface0, 0.3);
+    border-radius: 10px;
+    font-size: 15px;
+}
+#custom-power:hover {
+    background: alpha(@red, 0.2);
+}
